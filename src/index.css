@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  --color-neon-blue: #00f3ff;
+  --color-neon-cyan: #00ffff;
+  --color-dark-bg: #0f172a;
+}
+
+@layer utilities {
+  .glassmorphism {
+    @apply bg-slate-900/40 backdrop-blur-md border border-white/10;
+  }
+  
+  .neon-text {
+    @apply text-white;
+    text-shadow: 0 0 5px theme('colors.neon-cyan'), 0 0 20px theme('colors.neon-cyan');
+  }
+
+  .neon-border {
+    box-shadow: 0 0 10px theme('colors.neon-blue'), inset 0 0 10px theme('colors.neon-blue');
+  }
+}
+
+body {
+  background-color: theme('colors.dark-bg');
+  color: white;
+}
+
+html {
+  scroll-behavior: smooth;
+}
